@@ -1,0 +1,5 @@
+Contact: https://github.com/mochiicakes/mochii-portfolio/security/advisories/new
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://mochii-portfolio.vercel.app/.well-known/security.txt
+Policy: https://github.com/mochiicakes/mochii-portfolio/blob/master/SECURITY.md

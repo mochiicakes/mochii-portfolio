@@ -137,6 +137,32 @@ The screen reads your listening history through `api/recently-played.ts`, a Verc
 
 Responses are cached at the edge for five minutes, so Spotify and Apple are asked at most every few minutes however many people visit.
 
+## Checks
+
+`npm run check` runs every gate, fastest first, and stops at the first failure. CI runs the same command on every pull request, every push to `master` and every Monday.
+
+| Gate                               | Command                                                                    | Fix                                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Format                             | `npm run format:check`                                                     | `npm run fix`                                                                             |
+| Lint, no warnings                  | `npm run lint`                                                             | `npm run fix`, then fix what is left by hand                                              |
+| Types                              | `npm run typecheck`                                                        | Fix the reported line                                                                     |
+| Secrets in the full git history    | `npm run secrets` (needs [gitleaks](https://github.com/gitleaks/gitleaks)) | Rotate the secret first, then remove it; deleting it from the latest commit is not enough |
+| Files over 1 MiB                   | `npm run large-files`                                                      | Host the file elsewhere (videos on YouTube)                                               |
+| Dependency audit, high or critical | `npm run audit`                                                            | `npm audit fix`, or update the package                                                    |
+| Tests with coverage                | `npm run test:coverage`                                                    | Fix the code or the test; the HTML report is in `coverage/`                               |
+| Build                              | `npm run build`                                                            | Fix the reported error                                                                    |
+
+Also:
+
+- **Before each commit**, [Lefthook](https://lefthook.dev) formats and lints the staged files and scans them for secrets (about 2 seconds). `npm install` sets it up.
+- **CodeQL** scans the code for security issues in CI only; findings appear under the repo's Security tab.
+- **Dependabot** opens one grouped update PR a week for npm packages and one for GitHub Actions.
+- **Security headers** live in `vercel.json`. If you change the inline script in `index.html`, the test in `vercel.test.ts` fails and prints the new hash to put in the Content-Security-Policy.
+
+Coverage is 30.1% of statements. There is no target yet; 40% for `src/lib` and `api` is a reasonable next step, since that is where the logic is.
+
+Report security problems as described in [SECURITY.md](SECURITY.md).
+
 ## Deployment
 
 Static build on Vercel: import the repo, preset **Vite**, build command `npm run build`, output `dist`. Any static host that serves `dist/` works.
