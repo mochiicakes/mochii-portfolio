@@ -338,7 +338,7 @@ export const content: Content = {
 
   // Intro video: paste its YouTube link here (any form: youtu.be/..., watch?v=...).
   introVideo: {
-    youtube: 'https://youtu.be/bXfBJvP_Th0',
+    youtube: 'https://youtu.be/Uz21_u1ZglA',
     title: 'Introduction from Michaella',
     caption: 'A quick hello, and what I can do for your team.',
     note: 'This video is edited by a project of mine: Own automated reel/video editor using Claude, WhisperX, and remotion.',
