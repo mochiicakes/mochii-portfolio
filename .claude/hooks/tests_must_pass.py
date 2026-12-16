@@ -73,6 +73,9 @@ def main():
     if data.get("stop_hook_active"):
         return 0
     root = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
+    # Windows: from a lowercase drive (c:\...) Vitest loads twice and every suite fails.
+    if len(root) > 1 and root[1] == ":":
+        root = root[0].upper() + root[1:]
     cmd = test_command(root)
     if not cmd:
         return 0
