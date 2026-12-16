@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{ts,tsx}', 'api/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}', 'api/**/*.test.ts', 'vercel.test.ts'],
     // `npm run test:coverage`: no target yet; see the Checks section of the README.
     coverage: {
       provider: 'v8',
