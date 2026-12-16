@@ -1,4 +1,6 @@
-.env.local
+.env
+.env.*
+!.env.example
 
 logs
 *.log
@@ -17,3 +19,7 @@ dist-ssr
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Test output
+coverage
+.playwright-mcp
