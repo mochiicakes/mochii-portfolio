@@ -829,7 +829,7 @@ a.job-thumb:hover .job-thumb-img {
 
   /* Around Tech: the video takes the room that is left. */
   .intro-video {
-    width: min(100%, (100svh - 210px - 162px * var(--k, 1)) * 16 / 9);
+    width: min(100%, (100svh - 210px - 184px * var(--k, 1)) * 16 / 9);
     min-width: 0;
     margin-top: var(--space-sm);
   }
