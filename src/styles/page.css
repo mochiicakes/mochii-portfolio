@@ -1588,6 +1588,15 @@ html.js[data-mode='casual'] .divider[data-world='recruiter'] {
   text-align: center;
 }
 
+/* The note on how the video was made: a quieter line under the caption. */
+.intro-video-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8em;
+  font-style: normal;
+  opacity: 0.72;
+}
+
 .part-head {
   display: grid;
   justify-items: center;

@@ -177,8 +177,8 @@ export type Content = {
   proof: { claimHeading: string; evidenceHeading: string; rows: ProofRow[] }
   experience: Job[]
   leadership: { intro: string; kinds: Record<LeadershipKind, string>; groups: LeadershipGroup[] }
-  /** The introductory video under the Around Tech header, on YouTube. */
-  introVideo: { youtubeId: string; title: string; caption: string }
+  /** The introductory video under the Around Tech header: its YouTube link. */
+  introVideo: { youtube: string; title: string; caption: string; note: string }
   /** The recruiter scroll sections after the worlds, each between dividers. */
   sections: Record<'experience' | 'automations', { title: string; intro: string }>
   background: {
