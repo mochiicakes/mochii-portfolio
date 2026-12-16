@@ -341,7 +341,7 @@ export const content: Content = {
     youtube: 'https://youtu.be/bXfBJvP_Th0',
     title: 'Introduction from Michaella',
     caption: 'A quick hello, and what I can do for your team.',
-    note: 'This video is edited by a project of mine: Own automated editor using Claude, WhisperX, and remotion.',
+    note: 'This video is edited by a project of mine: Own automated reel/video editor using Claude, WhisperX, and remotion.',
   },
 
   sections: {

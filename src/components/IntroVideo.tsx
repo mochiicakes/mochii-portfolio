@@ -28,7 +28,18 @@ export function IntroVideo() {
           />
         ) : (
           <a className="intro-video-cover" href={`https://www.youtube.com/watch?v=${id}`} onClick={play}>
-            <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+            {/* The full-size 16:9 still; the small one is 4:3 with black bars, so it
+                looks blurred and cropped. Not every video has the full size. */}
+            <img
+              src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+              onError={(e) => {
+                e.currentTarget.onerror = null
+                e.currentTarget.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+              }}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
             <span className="intro-video-play" aria-hidden="true" />
             <span className="sr-only">Play: {v.title}</span>
           </a>
