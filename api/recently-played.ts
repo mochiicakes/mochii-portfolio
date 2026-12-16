@@ -108,7 +108,9 @@ export async function GET(): Promise<Response> {
     // Fresh for five minutes at the edge, then served stale while it refreshes.
     return json({ tracks }, 'public, s-maxage=300, stale-while-revalidate=3600')
   } catch (e) {
-    // The page shows a quiet empty state rather than an error.
-    return json({ tracks: [], reason: e instanceof Error ? e.message : 'unknown' }, 'public, s-maxage=60')
+    // The detail goes to the server log only: it can name missing settings or
+    // Spotify's replies. The page shows a quiet empty state rather than an error.
+    console.error('recently-played:', e instanceof Error ? e.message : e)
+    return json({ tracks: [], reason: 'unavailable' }, 'public, s-maxage=60')
   }
 }

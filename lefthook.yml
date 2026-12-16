@@ -1,0 +1,14 @@
+# Git hooks, installed by `npm install` (the prepare script). Fast checks on
+# the files being committed; CI runs the full `npm run check`.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: '*.{ts,tsx,js,jsx,mjs,json,css,md,yml,yaml,html}'
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: '*.{ts,tsx}'
+      run: npx eslint --max-warnings 0 {staged_files}
+    - name: secrets
+      run: gitleaks git --pre-commit --staged --redact --no-banner .
