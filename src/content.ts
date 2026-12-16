@@ -336,11 +336,12 @@ export const content: Content = {
     },
   ],
 
-  // Intro video on YouTube: the id is the part after watch?v= in its link.
+  // Intro video: paste its YouTube link here (any form: youtu.be/..., watch?v=...).
   introVideo: {
-    youtubeId: 'oSlaD3GcM9k',
+    youtube: 'https://youtu.be/bXfBJvP_Th0',
     title: 'Introduction from Michaella',
-    caption: 'A quick hello, and what I can do for your team (COMING SOON).',
+    caption: 'A quick hello, and what I can do for your team.',
+    note: 'This video is edited by a project of mine: Own automated editor using Claude, WhisperX, and remotion.',
   },
 
   sections: {
